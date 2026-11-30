@@ -392,7 +392,7 @@
   function contact() {
     var items = [];
     if (S.email) items.push(["mailto:" + S.email, T("Email", "البريد الإلكتروني"), S.email]);
-    items.push(["https://www.linkedin.com/in/nourahwahag/", "LinkedIn", "/in/nourahwahag"]);
+    items.push(["https://www.linkedin.com/in/nourahwa/", "LinkedIn", "/in/nourahwa"]);
     items.push(["https://github.com/inourahwahaq", "GitHub", "@inourahwahaq"]);
     $("links").innerHTML = "";
     items.forEach(function (it) {
