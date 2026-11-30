@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="مبادرة مجانية تساعد المتاجر الإلكترونية الصغيرة في السعودية تقرأ أرقامها وتتابع أداءها من لوحة مؤشرات واحدة.">
+<meta property="og:title" content="مؤشر · لوحة مؤشرات مجانية لمتجرك">
+<meta property="og:description" content="تحليل مجاني ولوحة مؤشرات تفاعلية لمتجرك الإلكتروني خلال أسبوع، بدون بيانات عملائك.">
+<meta property="og:type" content="website">
+<title>مؤشر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Funnel+Display:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: editorial one-pager. Each section is a row: a narrow label column on the right, content on the left.
+   No icon tiles or card grids; the subject's own artefacts (an order export, a sales-vs-profit chart, a 7-day line) carry the visuals.
+   Identity from nourahwa.github.io: navy / ice / rose / mint / sky, light ground. */
+:root{
+  --bg:#F6FAFB; --paper:#FFFFFF; --tint:#EBF3F7;
+  --ink:#0D1E2F; --muted:#56697A; --faint:#8A9BA8; --line:rgba(13,30,47,.12);
+  --navy:#0D1E2F; --on-navy:#F2F8FB;
+  --sky:#2A7BA0; --mint:#2D7A53; --rose:#B35C61; --rose-tint:#F8E7E8; --sky-tint:#E0EFF7;
+  --f:"Readex Pro",system-ui,"Geeza Pro",sans-serif;
+  --f-num:"Funnel Display","Readex Pro",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D1E2F; --paper:#13283D; --tint:#0A1826;
+  --ink:#E6F3F8; --muted:#A9BCC8; --faint:#6F8597; --line:rgba(230,243,248,.13);
+  --navy:#E6F3F8; --on-navy:#0D1E2F;
+  --sky:#88C9E2; --mint:#AFE2C4; --rose:#E2AFB1; --rose-tint:rgba(226,175,177,.12); --sky-tint:rgba(136,201,226,.12); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1E2F; --paper:#13283D; --tint:#0A1826;
+  --ink:#E6F3F8; --muted:#A9BCC8; --faint:#6F8597; --line:rgba(230,243,248,.13);
+  --navy:#E6F3F8; --on-navy:#0D1E2F;
+  --sky:#88C9E2; --mint:#AFE2C4; --rose:#E2AFB1; --rose-tint:rgba(226,175,177,.12); --sky-tint:rgba(136,201,226,.12); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.85;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1060px;margin-inline:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+header{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:26px 10px}
+.brand{font-weight:700;font-size:24px;text-decoration:none;letter-spacing:-.01em}
+.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rose);margin-inline-start:4px;vertical-align:2px}
+header a.go{font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--sky);padding-bottom:2px}
+
+/* hero */
+.hero{padding-block:44px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:end}
+.hero > *{min-width:0}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:40px;padding-block:28px 44px}}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.hero h1 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--sky-tint) 62%)}
+.hero p{font-size:19px;color:var(--muted);margin-top:20px;max-width:31em}
+.terms{margin-top:22px;font-size:15.5px;color:var(--ink)}
+.terms span{white-space:nowrap}
+.terms span + span::before{content:"·";margin-inline:10px;color:var(--faint)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:10px;background:var(--navy);color:var(--on-navy);font:600 16px var(--f);text-decoration:none}
+.btn svg{width:19px;height:19px}
+.link{font-weight:500;text-decoration:none;color:var(--muted)}
+.link:hover{color:var(--ink)}
+
+/* the insight chart */
+.insight{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px}
+.insight .cap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--faint)}
+.insight h3{font-size:21px;font-weight:600;margin:6px 0 18px}
+.insight h3 b{color:var(--rose);font-weight:600}
+.pr{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding-block:9px;border-top:1px solid var(--line);font-size:14.5px}
+.pr:first-of-type{border-top:0}
+.pr .b{display:grid;gap:5px}
+.pr .b i{display:block;height:8px;border-radius:2px}
+.pr small{font-family:var(--f-mono);font-size:12px;color:var(--muted);direction:ltr;text-align:left;min-width:86px}
+.key{display:flex;gap:18px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:14px;height:6px;border-radius:2px;margin-inline-end:6px;vertical-align:2px}
+
+/* editorial rows */
+.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding-block:48px;border-top:1px solid var(--line)}
+.row > *{min-width:0}
+@media (max-width:820px){.row{grid-template-columns:1fr;gap:14px;padding-block:38px}}
+.label{font-size:14px;color:var(--faint);padding-top:8px}
+.row h2{font-size:clamp(25px,3.2vw,32px);font-weight:600;line-height:1.4}
+.row .sub{color:var(--muted);margin-top:8px;max-width:38em}
+
+/* what you get: plain definition list */
+.get{margin-top:26px;display:grid;gap:0}
+.get div{display:grid;grid-template-columns:190px 1fr;gap:24px;padding-block:16px;border-top:1px solid var(--line)}
+@media (max-width:600px){.get div{grid-template-columns:1fr;gap:2px}}
+.get dt{font-weight:600}
+.get dd{margin:0;color:var(--muted)}
+
+.vm{margin-top:0}
+.vm div:first-child{border-top:0;padding-top:4px}
+.vm dd{color:var(--ink)}
+.phase{display:block;font-size:13.5px;color:var(--faint);margin-top:4px}
+.goals{margin:6px 0 14px;padding-inline-start:22px;color:var(--muted);list-style:arabic-indic}
+.goals li{padding-block:3px}
+
+/* questions: two plain columns */
+.qs{columns:2;column-gap:44px;margin-top:24px;padding:0;list-style:none}
+@media (max-width:640px){.qs{columns:1}}
+.qs li{break-inside:avoid;padding-block:12px;border-bottom:1px dashed var(--line)}
+.qs b{font-weight:600}
+.qs span{display:block;color:var(--muted);font-size:15.5px}
+
+/* 7-day line */
+.days{position:relative;margin-top:34px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-top:26px}
+.days::before{content:"";position:absolute;top:6px;right:0;left:0;height:2px;background:linear-gradient(to left,var(--sky),var(--mint))}
+.days div{position:relative}
+.days div::before{content:"";position:absolute;top:-26px;right:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--sky)}
+.days div:last-child::before{border-color:var(--mint);background:var(--mint)}
+.days .d{font-family:var(--f-mono);font-size:12.5px;color:var(--faint)}
+.days h3{font-size:17px;font-weight:600;margin-top:2px}
+.days p{font-size:15px;color:var(--muted)}
+@media (max-width:760px){
+  .days{grid-template-columns:1fr;gap:22px;padding-top:0;padding-right:28px}
+  .days::before{top:6px;bottom:6px;right:6px;left:auto;width:2px;height:auto;background:linear-gradient(var(--sky),var(--mint))}
+  .days div::before{top:6px;right:-28px}
+}
+
+/* order export mock */
+.sheet{margin-top:26px;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.sheet table{border-collapse:collapse;min-width:720px;width:100%;font-size:13.5px}
+.sheet th,.sheet td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.sheet th{font-weight:500;color:var(--muted);background:var(--tint)}
+.sheet td{font-family:var(--f-mono);font-size:12.5px}
+.sheet .cut{background:var(--rose-tint);color:var(--rose);text-decoration:line-through}
+.sheet td.cut{font-family:var(--f)}
+.sheet-note{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:14px;color:var(--muted)}
+.sheet-note i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:6px;vertical-align:-1px}
+.promise{margin-top:18px;color:var(--ink)}
+
+/* deal */
+.deal{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media (max-width:640px){.deal{grid-template-columns:1fr}}
+.deal div{padding:20px 22px;background:var(--paper)}
+.deal div + div{border-right:1px solid var(--line)}
+@media (max-width:640px){.deal div + div{border-right:0;border-top:1px solid var(--line)}}
+.deal small{display:block;font-size:13px;color:var(--faint)}
+.deal p{margin-top:4px}
+
+/* about */
+.me p{color:var(--muted);max-width:38em;margin-top:10px}
+.me .meta{margin-top:14px;font-size:14.5px;color:var(--ink)}
+.me .meta span + span::before{content:"·";margin-inline:10px;color:var(--faint)}
+.me a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--sky)}
+
+.team{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media (max-width:760px){.team{grid-template-columns:1fr}}
+.member{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.team .member:nth-child(2){padding-inline-start:28px;border-inline-start:1px solid var(--line)}
+@media (max-width:760px){.team .member:nth-child(2){padding-inline-start:0;border-inline-start:0}}
+.initial{flex:none;width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font-size:22px;font-weight:700}
+.member h3{font-size:19px;font-weight:600}
+.member .role{font-size:14px;color:var(--sky);margin-top:2px}
+.member p{color:var(--muted);font-size:15.5px}
+.member .meta{margin-top:10px;font-size:14px;color:var(--ink)}
+.member .meta span + span::before{content:"·";margin-inline:8px;color:var(--faint)}
+.member a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--sky)}
+
+/* join */
+.join{margin-block:20px 26px;padding:44px clamp(20px,5vw,56px);background:var(--navy);color:var(--on-navy);border-radius:8px;
+  display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.join > *{min-width:0}
+@media (max-width:820px){.join{grid-template-columns:1fr}}
+.join h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;line-height:1.4}
+.join p{opacity:.8;margin-top:8px}
+.ways{display:grid;gap:0}
+.ways a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:14px;text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--on-navy) 22%,transparent)}
+.ways a:first-child{border-top:1px solid color-mix(in srgb,var(--on-navy) 22%,transparent)}
+.ways small{opacity:.7;font-size:14px}
+.ways b{font-weight:600;direction:ltr;word-break:break-all}
+.ways a:hover b{text-decoration:underline;text-underline-offset:4px}
+footer{padding-block:8px 40px;font-size:13.5px;color:var(--faint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#top">مؤشر<i></i></a>
+  <a class="go" href="#join">سجّل متجرك</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>متجرك يبيع.<br>بس <u>وش يربّحك</u> فعلًا؟</h1>
+    <p>«مؤشر» مبادرة تساعد المتاجر الإلكترونية الصغيرة في السعودية تقرأ أرقامها، وتتابع أداءها من لوحة واحدة واضحة.</p>
+    <p class="terms"><span>مجانًا</span><span>خلال أسبوع</span><span>بدون بيانات عملائك</span></p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/966535572352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AC%D9%84%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A4%D8%B4%D8%B1" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2z"/></svg>
+        سجّل عبر واتساب
+      </a>
+      <a class="link" href="#how">كيف يشتغل ←</a>
+    </div>
+  </div>
+
+  <figure class="insight" style="margin:0" aria-label="مثال توضيحي: مبيعات وربح ثلاثة منتجات">
+    <div class="cap"><span>مثال من لوحة متجر</span><span>أرقام توضيحية</span></div>
+    <h3>الأكثر مبيعًا <b>مو دايمًا</b> الأكثر ربحًا</h3>
+    <div class="pr"><span>منتج أ</span><div class="b"><i style="width:100%;background:var(--sky)"></i><i style="width:20%;background:var(--rose)"></i></div><small>60k / 12k</small></div>
+    <div class="pr"><span>منتج ب</span><div class="b"><i style="width:75%;background:var(--sky)"></i><i style="width:27%;background:var(--mint)"></i></div><small>45k / 16k</small></div>
+    <div class="pr"><span>منتج ج</span><div class="b"><i style="width:50%;background:var(--sky)"></i><i style="width:23%;background:var(--mint)"></i></div><small>30k / 14k</small></div>
+    <div class="key"><span><i style="background:var(--sky)"></i>المبيعات</span><span><i style="background:var(--mint)"></i>الربح</span><span><i style="background:var(--rose)"></i>ربح ضعيف رغم المبيعات</span></div>
+  </figure>
+</div>
+
+<section class="row" id="get">
+  <p class="label">وش تستلم</p>
+  <div>
+    <h2>لوحة تفهمها من أول نظرة، وخطوات تقدر تطبقها.</h2>
+    <dl class="get">
+      <div><dt>لوحة مؤشرات تفاعلية</dt><dd>مبنية على Tableau، فيها أهم أرقام متجرك في شاشة وحدة، تفلترها حسب الفترة والمنتج والمدينة.</dd></div>
+      <div><dt>توصيات عملية</dt><dd>من ٣ إلى ٥ خطوات مبنية على أرقامك، مثل تعديل عرض أو باقة أو سعر.</dd></div>
+      <div><dt>جلسة شرح</dt><dd>نص ساعة أونلاين نشرح فيها كل رقم، وكيف تتابعه بنفسك بعدين.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="row" id="questions">
+  <p class="label">وش بتعرف</p>
+  <div>
+    <h2>أسئلة يسألها كل صاحب متجر.</h2>
+    <p class="sub">واللوحة تجاوب عليها بأرقام متجرك أنت. وإذا عندك سؤال غيرها، نضيفه.</p>
+    <ul class="qs">
+      <li><b>أي منتج يربّحك فعلًا؟</b><span>بعد الخصم والشحن، مو بس الأكثر مبيعًا.</span></li>
+      <li><b>هل عروضك تنفع؟</b><span>زادت المبيعات، أو بس قدّمت طلبات كانت جاية؟</span></li>
+      <li><b>كم عميل يرجع يطلب؟</b><span>وبعد كم يوم تقريبًا.</span></li>
+      <li><b>متى يطلب الناس أكثر؟</b><span>الأيام والساعات، عشان توقّت إعلاناتك.</span></li>
+      <li><b>من أي مدن يطلبون؟</b><span>ومتوسط قيمة الطلب في كل مدينة.</span></li>
+      <li><b>وش ينشرى مع بعض؟</b><span>عشان تبني باقات وعروض أذكى.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="row" id="how">
+  <p class="label">كيف يشتغل</p>
+  <div>
+    <h2>سبعة أيام من أول رسالة إلى اللوحة.</h2>
+    <div class="days">
+      <div><span class="d">اليوم ١</span><h3>نتعرف</h3><p>نحدد وش يهمك تعرفه عن متجرك.</p></div>
+      <div><span class="d">اليوم ١–٢</span><h3>ترسل الملف</h3><p>ملف الطلبات من لوحة تحكم متجرك.</p></div>
+      <div><span class="d">اليوم ٢–٦</span><h3>نحلل</h3><p>ننظف البيانات ونتأكد منها ونبني اللوحة على Tableau.</p></div>
+      <div><span class="d">اليوم ٧</span><h3>تستلم</h3><p>اللوحة والتوصيات وجلسة الشرح.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="data">
+  <p class="label">بياناتك</p>
+  <div>
+    <h2>تحذف بيانات عملائك قبل ما ترسل الملف.</h2>
+    <p class="sub">هذا شكل ملف الطلبات اللي نحتاجه. الأعمدة المشطوبة تحذفها أنت، والتحليل يطلع كامل بدونها.</p>
+    <div class="sheet" role="region" aria-label="مثال لملف الطلبات" tabindex="0">
+      <table>
+        <thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>الحالة</th><th>المنتج</th><th>الكمية</th><th>السعر</th><th>الخصم</th><th>المدينة</th><th>رقم العميل</th><th class="cut">اسم العميل</th><th class="cut">الجوال</th><th class="cut">العنوان</th></tr></thead>
+        <tbody>
+          <tr><td>10482</td><td>2026-11-02</td><td>مكتمل</td><td>منتج أ</td><td>2</td><td>89.00</td><td>10%</td><td>الرياض</td><td>C-3317</td><td class="cut">██████</td><td class="cut">05████████</td><td class="cut">███████</td></tr>
+          <tr><td>10483</td><td>2026-11-02</td><td>ملغي</td><td>منتج ب</td><td>1</td><td>145.00</td><td>0%</td><td>جدة</td><td>C-2051</td><td class="cut">██████</td><td class="cut">05████████</td><td class="cut">███████</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-note"><span><i style="background:var(--sky-tint);outline:1px solid var(--line)"></i>نحتاجه للتحليل</span><span><i style="background:var(--rose-tint)"></i>تحذفه قبل الإرسال</span></div>
+    <p class="promise">اللوحة خاصة بمتجرك ولا تُنشر للعامة. ونوقّع اتفاقية سرية إذا تحب، ونحذف الملف بعد التسليم.</p>
+  </div>
+</section>
+
+<section class="row" id="free">
+  <p class="label">ليش مجاني</p>
+  <div>
+    <h2>«مؤشر» مبادرة مستقلة لدعم المتاجر الصغيرة.</h2>
+    <div class="deal">
+      <div><small>تحصل عليه</small><p>التحليل واللوحة والتوصيات وجلسة الشرح، بدون أي رسوم.</p></div>
+      <div><small>نطلب منك</small><p>إذن بنشر التجربة بدون أرقام حساسة، وبدون اسم متجرك لو تحب، ورأيك في الشغل بسطرين.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="row" id="vision">
+  <p class="label">الرؤية والرسالة</p>
+  <div>
+    <dl class="get vm">
+      <div><dt>الرؤية</dt><dd>أن تكون «مؤشر» مبادرة وطنية رائدة في تمكين المتاجر الإلكترونية الصغيرة من اتخاذ قراراتها على أساس البيانات، ومنصة لإعداد كفاءات سعودية في تحليل البيانات من خلال العمل على حالات حقيقية.</dd></div>
+      <div><dt>الرسالة</dt><dd>تقدّم «مؤشر» للمتاجر الإلكترونية الصغيرة في المملكة خدمات تحليل بيانات مجانية، ولوحات مؤشرات أداء تفاعلية مبنية على Tableau، وتوصيات عملية تساعدها على فهم أدائها وتحسينه. وتلتزم المبادرة بأعلى معايير سرية البيانات، وتسعى إلى نشر المعرفة وبناء شراكات مع الجهات المعنية بدعم ريادة الأعمال والتجارة الإلكترونية.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="row" id="team">
+  <p class="label">فريق مؤشر</p>
+  <div>
+    <h2>من وراء «مؤشر».</h2>
+    <div class="team">
+      <div class="member">
+        <span class="initial" aria-hidden="true">ن</span>
+        <div>
+          <h3>نورة</h3>
+          <p class="role">مؤسسة المبادرة · تحليل البيانات والأعمال</p>
+          <p>خريجة رياضيات، ولها خبرة في إدارة المشاريع. تبني لوحات المؤشرات على Tableau، وتشتغل على Power BI و Excel و SQL و Python.</p>
+          <p class="meta"><span>وثيقة عمل حر في تحليل الأعمال <span dir="ltr">636568159-FL</span></span><span><a href="https://nourahwa.github.io" target="_blank" rel="noopener">ملف الأعمال</a></span></p>
+        </div>
+      </div>
+      <div class="member">
+        <span class="initial" aria-hidden="true">أ</span>
+        <div>
+          <h3>أمجاد</h3>
+          <p class="role">تطوير الأعمال والشراكات</p>
+          <p>خبرة في إدارة المنتجات وتطوير الأعمال والعلاقات المؤسسية. تتولى التواصل مع المتاجر وبناء شراكات المبادرة.</p>
+          <p class="meta"><span><a href="https://www.linkedin.com/in/amjad-dasman-94855227b/" target="_blank" rel="noopener">لينكدإن</a></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div>
+    <h2>سجّل متجرك معنا.</h2>
+    <p>أرسل اسم متجرك ورابطه، ونرد عليك خلال يومين.</p>
+  </div>
+  <div class="ways">
+    <a href="https://wa.me/966535572352?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B3%D8%AC%D9%84%20%D9%85%D8%AA%D8%AC%D8%B1%D9%8A%20%D9%81%D9%8A%20%D9%85%D8%A4%D8%B4%D8%B1" target="_blank" rel="noopener"><small>واتساب</small><b>053 557 2352</b></a>
+    <a href="mailto:inourahwa@outlook.sa?subject=%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%81%D9%8A%20%D9%85%D8%A4%D8%B4%D8%B1"><small>الإيميل</small><b>inourahwa@outlook.sa</b></a>
+    <a href="https://www.linkedin.com/in/nourahwa/" target="_blank" rel="noopener"><small>لينكدإن</small><b>/in/nourahwa</b></a>
+  </div>
+</section>
+</main>
+
+<footer><span>مؤشر · مبادرة مستقلة</span><span>الأرقام والصفوف في الأمثلة توضيحية.</span></footer>
+</div>
+
+</body>
+</html>
